@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <%- include('../secciones/head'); %>
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <main>
+        <div class="container">
+            <%- include('../secciones/menu'); %>
+            <h1>Recetas de Cocina</h1>
+            <p>EVD1SM-25ERS Ángel Jesús Cervantes Luján y Flor Saori Mendoza Vazquez</p>
+
+            <div class="row mt-5">
+                <div class="col-2"></div>
+                <div class="col-8">
+                    <a class="btn btn-primary" href="/insertarReceta">nueva receta</a>
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>listado de recetas</h2>
+                        </div>
+                        <div class="card-body">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                            <th>id</th>
+                                            <th>nombre</th>
+                                            <th>ingredientes</th>
+                                            <th>preparacion</th>
+                                            <th>editar</th>
+                                            <th>eliminar</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <% recetas.forEach((receta) => { %>
+                                        <tr>
+                                                <td><%= receta.idReceta %></td>
+                                                <td><%= receta.nombreReceta %></td>
+                                                <td>
+                                                    <ul class="mb-0 ps-3">
+                                                        <% receta.ingredientesR.split(/\r?\n/).forEach(function(item) { %>
+                                                            <% if(item.trim() !=='') { %>
+                                                            <li><%= item.trim() %></li>
+                                                            <% } %>
+                                                        <% }); %>
+                                                    </ul>
+                                                </td>
+                                                <td>
+                                                    <% if (receta.preparacionR) { %>
+                                                        <ol class="mb-0 ps-3">
+                                                            <% receta.preparacionR.split(/\r?\n/).forEach(function(paso) { %>
+                                                            <% if(paso.trim() !=='') { %>
+                                                            <li><%= paso.trim() %></li>
+                                                            <% } %>
+                                                            <% }); %>
+                                                        </ol>
+                                                    <% } %>
+                                                </td>
+                                                <td>
+                                                    <a class="btn btn-warning" href="/buscarReceta/<%= receta.idReceta%>" >Editar</a>
+                                                </td>
+                                                <td>
+                                                    <a class="btn btn-danger" href="/eliminarReceta/<%= receta.idReceta%>" >Eliminar</a>
+                                                </td>
+                                        </tr>
+                                        <% }); %>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="footer mt-auto py-3 bg-light">
+        <%- include('../secciones/footer'); %>
+    </footer>
+</body>
+
+</html>

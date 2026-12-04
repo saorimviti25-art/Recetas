@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <%- include('../secciones/head'); %>
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <main>
+        <div class="container">
+            <%- include('../secciones/menu'); %>
+            <div class="p-5 my-4 bg-light rounded-3 border text-center">
+            <h3>Recetas de Cocina</h3>
+            <p>EVD1SM-25ERS Ángel Jesús Cervantes Luján y Flor Saori Mendoza Vazquez</p>
+            <hr class="my-4">
+            <h1 class="display-5 fw-bold">¡Tus recetas!</h1>
+            <p class="fs-5 text-muted">Consulta y edita de forma sencilla </p>
+            <div class="d-flex justify-content-center gap-3 mt-4">
+                <a href="/listarRecetas" class="btn btn-primary btn-lg">Ver Recetas</a>
+                <a href="/insertarReceta" class="btn btn-outline-dark btn-lg">Nueva Receta</a>
+            </div>
+            </div>
+        </div>
+    </main>
+    <footer class="footer mt-auto py-3 bg-light">
+        <%- include('../secciones/footer'); %>
+    </footer>
+</body>
+</html>

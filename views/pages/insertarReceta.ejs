@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <%- include('../secciones/head'); %>
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <main>
+        <div class="container">
+            <%- include('../secciones/menu'); %>
+            <h1>Recetas de Cocina</h1>
+            <p>EVD1SM-25ERS Ángel Jesús Cervantes Luján y Flor Saori Mendoza Vazquez</p>
+            <div class="row mt-5">
+                <div class="col-2">
+                </div>
+                <div class="col-8">
+                    <form action="/guardarReceta" method="post">
+                        <div class="card">
+                            <div class="card-header">
+                                <h2>insertar receta</h2>
+                            </div>
+                            <div class="card-body">
+                                <input type="text" class="form-control" name="nombreReceta" id="nombreReceta" placeholder="Nombre de la receta"/>
+                                <br/>
+                                <textarea class="form-control" name="ingredientesR" id="ingredientesR" row="5" placeholder="Escribe un ingrediente y su cantidad por renglon"></textarea>
+                                <br/>
+                                <textarea class="form-control" name="preparacionR" id="preparacionR" rows="5" placeholder="Escribe cada paso en un renglon distinto"></textarea>
+                                <br/>
+                            </div>
+                            <div class="card-footer">
+                                <a class="btn btn-secondary" href="/listarRecetas">Cancelar</a>
+                                <button type="submit" class="btn btn-primary">
+                                    Guardar Receta
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="footer mt-auto py-3 bg-light">
+        <%- include('../secciones/footer'); %>
+        
+    </footer>
+</body>
+
+</html>

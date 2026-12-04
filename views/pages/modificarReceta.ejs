@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <%- include('../secciones/head'); %>
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <main>
+        <div class="container">
+            <%- include('../secciones/menu'); %>
+            <h1>Recetas de Cocina</h1>
+            <p>EVD1SM-25ERS Ángel Jesús Cervantes Luján y Flor Saori Mendoza Vazquez</p>
+            <div class="row mt-5">
+                <% receta.forEach((receta) => { %>
+                <form action="/modificarReceta" method="POST">
+                        <div class="card">
+                            <div class="card-header">
+                                <h2>modifcar receta</h2>
+                            </div>
+                            <div class="card-body">
+                                <input type="text" class="form-control" readonly="true" name="idReceta" 
+                                id="idReceta" value="<%= receta.idReceta %>"/>
+                                <br/>
+                                <input type="text" class="form-control" name="nombreReceta" 
+                                id="nombreReceta" value="<%= receta.nombreReceta %>" placeholder="Nombre de la receta"/>
+                                <br/>
+                                <textarea class="form-control" name="ingredientesR" 
+                                id="ingredientesR" row="5" placeholder="Ingredientes de la receta"><%= receta.ingredientesR %></textarea>
+                                <br/>
+                                <textarea class="form-control" name="preparacionR" 
+                                id="preparacionR" rows="5" placeholder="Pasos de preparación"><%= receta.preparacionR %></textarea>
+                                <br/>
+                            </div>
+                            <div class="card-footer">
+                                <a class="btn btn-secondary" href="/listarRecetas">Cancelar</a>
+                                <button type="submit" class="btn btn-primary">
+                                    Guardar Cambios
+                                </button>
+                            </div>
+                        </div>
+                        </form>
+                        <% }); %>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="footer mt-auto py-3 bg-light">
+        <%- include('../secciones/footer'); %>
+        
+    </footer>
+</body>
+
+</html>
